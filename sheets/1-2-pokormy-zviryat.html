@@ -3,8 +3,266 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Нагодуй звірят — Розвивальні ігри для малюка</title>
+  <title>Нагодуй звірят — PlayLearn</title>
   <link rel="stylesheet" href="../assets/print-sheet.css" />
+  <style>
+    .feed-sheet {
+      padding: 8mm 9mm;
+      background: #ffffff;
+    }
+
+    .feed-header {
+      background: linear-gradient(135deg, #fff6ee 0%, #fffdf8 100%);
+      border: 2px solid #f9dec9;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 2px solid #f9dec9;
+    }
+
+    .feed-header h1 {
+      margin: 0 0 4px 0;
+      font-size: 21pt;
+      line-height: 1.1;
+      font-weight: 900;
+      color: #2b343b;
+      letter-spacing: -0.2px;
+    }
+
+    .feed-header .sheet-subtitle {
+      margin: 0;
+      font-size: 10.5pt;
+      color: #5c6a72;
+      line-height: 1.35;
+    }
+
+    .feed-badge-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .feed-subtag {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #9a6b54;
+    }
+
+    .feed-columns-head {
+      display: grid;
+      grid-template-columns: 50mm 1fr 50mm;
+      align-items: center;
+      text-align: center;
+      margin: 2mm 0 1mm;
+    }
+
+    .col-pill-left {
+      background: #fff2e8;
+      color: #c2592c;
+    }
+
+    .col-pill-right {
+      background: #eef8f2;
+      color: #287a52;
+    }
+
+    .col-mid-hint {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.4px;
+    }
+
+    .feed-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2mm 0 3mm;
+      gap: 3mm;
+    }
+
+    .feed-rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .feed-row {
+      display: grid;
+      grid-template-columns: 50mm 26px 1fr 26px 50mm;
+      align-items: center;
+    }
+
+    .feed-card {
+      width: 50mm;
+      height: 44mm;
+      border-radius: 20px;
+      border: 2.5px solid #dbe4e8;
+      padding: 7px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .feed-card-animal {
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.04);
+    }
+
+    .feed-card-food {
+      background: #fdfefc;
+      border: 2.5px solid #d4e3da;
+      box-shadow: 0 3px 0 rgba(40, 122, 82, 0.05);
+    }
+
+    .card-bunny { background: #fff7ef; border-color: #fdba74; }
+    .card-cat { background: #f0f9ff; border-color: #7dd3fc; }
+    .card-bear { background: #fefce8; border-color: #facc15; }
+    .card-squirrel { background: #fff1f3; border-color: #fda4af; }
+
+    .art-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .col-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 auto;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .feed-card-food .art-circle {
+      background: #f4faf6;
+      border: 2px dashed #cce3d5;
+    }
+
+    .feed-label {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #2b343b;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .anchor-wrap {
+      display: flex;
+      align-items: center;
+      width: 26px;
+    }
+
+    .anchor-wrap.left {
+      justify-content: flex-start;
+    }
+
+    .anchor-wrap.right {
+      justify-content: flex-end;
+    }
+
+    .anchor-stem {
+      width: 6px;
+      height: 2.5px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .anchor-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .anchor-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.75;
+    }
+
+    .dot-bunny { border-color: #f97316; color: #f97316; }
+    .dot-cat { border-color: #0ea5e9; color: #0ea5e9; }
+    .dot-bear { border-color: #eab308; color: #eab308; }
+    .dot-squirrel { border-color: #f43f5e; color: #f43f5e; }
+    .dot-food { border-color: #3d8b65; color: #3d8b65; }
+
+    .corridor {
+      height: 100%;
+    }
+
+    .feed-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 3mm;
+      border-top: 2px dashed #e6edf0;
+      font-size: 9pt;
+      color: #64748b;
+    }
+
+    .feed-footer .parent-tip {
+      background: #fffbeb;
+      border: 1.5px solid #f6dc8d;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 9.2pt;
+      line-height: 1.35;
+      color: #5c4b1c;
+    }
+
+    .brand-tag {
+      font-weight: 800;
+      color: #7c8b95;
+      white-space: nowrap;
+      font-size: 9pt;
+    }
+
+    @media print {
+      .feed-sheet {
+        padding: 0;
+      }
+      .feed-card {
+        width: 54mm;
+        height: 46mm;
+      }
+      .feed-row {
+        grid-template-columns: 54mm 28px 1fr 28px 54mm;
+      }
+      .feed-columns-head {
+        grid-template-columns: 54mm 1fr 54mm;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="toolbar">
@@ -19,149 +277,223 @@
     </div>
   </div>
 
-  <main class="sheet">
-    <header class="sheet-header">
+  <main class="sheet feed-sheet">
+    <header class="feed-header">
       <div class="sheet-title-wrap">
         <h1>Нагодуй звірят</h1>
-        <p class="sheet-subtitle">Покажіть пальчиком або проведіть доріжку від кожного звірятка до його улюбленої страви.</p>
+        <p class="sheet-subtitle">Покажи пальчиком або проведи доріжку від кожного звірятка до його улюбленого смаколика.</p>
       </div>
-      <div class="age-badge age-1-2">1–2 роки</div>
+      <div class="feed-badge-col">
+        <div class="age-badge age-1-2">1–2 роки</div>
+        <span class="feed-subtag">Без ножиць • А4</span>
+      </div>
     </header>
 
-    <section class="sheet-body">
-      
-    <div class="match-row">
-      <div class="box" style="flex-direction:row; justify-content:space-between; padding:8px 14px; background:#fff7ed;">
-        <div style="display:flex; align-items:center; gap:10px;"><svg viewBox="0 0 120 120" width="72" height="72">
-      <ellipse cx="43" cy="28" rx="10" ry="24" fill="#f3f4f6" stroke="#374151" stroke-width="3"/>
-      <ellipse cx="43" cy="28" rx="5" ry="16" fill="#fbcfe8"/>
-      <ellipse cx="77" cy="28" rx="10" ry="24" fill="#f3f4f6" stroke="#374151" stroke-width="3"/>
-      <ellipse cx="77" cy="28" rx="5" ry="16" fill="#fbcfe8"/>
-      <circle cx="60" cy="70" r="32" fill="#f3f4f6" stroke="#374151" stroke-width="3"/>
-      <circle cx="48" cy="64" r="4" fill="#1f2937"/>
-      <circle cx="72" cy="64" r="4" fill="#1f2937"/>
-      <circle cx="49" cy="62.5" r="1.3" fill="#fff"/>
-      <circle cx="73" cy="62.5" r="1.3" fill="#fff"/>
-      <ellipse cx="40" cy="74" rx="6" ry="4" fill="#fbcfe8" opacity="0.8"/>
-      <ellipse cx="80" cy="74" rx="6" ry="4" fill="#fbcfe8" opacity="0.8"/>
-      <polygon points="56,72 64,72 60,77" fill="#f472b6"/>
-      <path d="M53 81 Q60 87 67 81" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-    </svg><span style="font-weight:800; font-size:12pt;">Зайчик</span></div>
-        <div class="dot-anchor"></div>
+    <section class="feed-body">
+      <div class="feed-columns-head">
+        <span class="col-pill col-pill-left">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><circle cx="6.5" cy="9" r="2.2"/><circle cx="10.2" cy="6.2" r="2.2"/><circle cx="14.2" cy="6.2" r="2.2"/><circle cx="17.8" cy="9" r="2.2"/><path d="M12 10.5c-3 0-5.4 2.4-5.4 4.8 0 1.8 1.4 3 3.2 3 1 0 1.6-.4 2.2-.4s1.2.4 2.2.4c1.8 0 3.2-1.2 3.2-3 0-2.4-2.4-4.8-5.4-4.8z"/></svg>
+          Звірятка
+        </span>
+        <span class="col-mid-hint">• • • проведи доріжку • • •</span>
+        <span class="col-pill col-pill-right">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2c-1 2.2-3 3.2-3 3.2s2 1.2 3 0c1 1.2 3 0 3 0S13 4.2 12 2z"/><path d="M12 6.5c-4.2 0-7.5 3.4-7.5 7.7 0 4.2 3.1 7.8 6.4 7.8.5 0 .8-.2 1.1-.2s.6.2 1.1.2c3.3 0 6.4-3.6 6.4-7.8 0-4.3-3.3-7.7-7.5-7.7z"/></svg>
+          Смаколики
+        </span>
       </div>
-      <div></div>
-      <div class="box" style="flex-direction:row; justify-content:space-between; padding:8px 14px;">
-        <div class="dot-anchor"></div>
-        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:800; font-size:12pt;">Мед</span><svg viewBox="0 0 120 120" width="72" height="72">
-      <rect x="30" y="36" width="60" height="62" rx="18" fill="#fbbf24" stroke="#374151" stroke-width="3"/>
-      <rect x="34" y="24" width="52" height="14" rx="6" fill="#92400e" stroke="#374151" stroke-width="3"/>
-      <path d="M36 38 Q44 54 52 42 Q60 58 68 42 Q76 52 84 38" fill="#fef08a" stroke="#d97706" stroke-width="2"/>
-      <rect x="40" y="58" width="40" height="24" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-      <circle cx="60" cy="70" r="6" fill="#f59e0b"/>
-    </svg></div>
+
+      <div class="feed-rows">
+        <!-- Рядок 1: Зайчик — Мед -->
+        <div class="feed-row">
+          <div class="feed-card feed-card-animal card-bunny">
+            <div class="art-circle">
+              <svg viewBox="0 0 120 120" width="84" height="84">
+                <ellipse cx="43" cy="28" rx="10" ry="24" fill="#f3f4f6" stroke="#374151" stroke-width="3"/>
+                <ellipse cx="43" cy="28" rx="5" ry="16" fill="#fbcfe8"/>
+                <ellipse cx="77" cy="28" rx="10" ry="24" fill="#f3f4f6" stroke="#374151" stroke-width="3"/>
+                <ellipse cx="77" cy="28" rx="5" ry="16" fill="#fbcfe8"/>
+                <circle cx="60" cy="70" r="32" fill="#f3f4f6" stroke="#374151" stroke-width="3"/>
+                <circle cx="48" cy="64" r="4" fill="#1f2937"/>
+                <circle cx="72" cy="64" r="4" fill="#1f2937"/>
+                <circle cx="49" cy="62.5" r="1.3" fill="#fff"/>
+                <circle cx="73" cy="62.5" r="1.3" fill="#fff"/>
+                <ellipse cx="40" cy="74" rx="6" ry="4" fill="#fbcfe8" opacity="0.8"/>
+                <ellipse cx="80" cy="74" rx="6" ry="4" fill="#fbcfe8" opacity="0.8"/>
+                <polygon points="56,72 64,72 60,77" fill="#f472b6"/>
+                <path d="M53 81 Q60 87 67 81" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feed-label">Зайчик</div>
+          </div>
+          <div class="anchor-wrap left">
+            <span class="anchor-stem" style="background:#fdba74;"></span>
+            <span class="anchor-dot dot-bunny"></span>
+          </div>
+          <div class="corridor"></div>
+          <div class="anchor-wrap right">
+            <span class="anchor-dot dot-food"></span>
+            <span class="anchor-stem" style="background:#b7d6c3;"></span>
+          </div>
+          <div class="feed-card feed-card-food">
+            <div class="art-circle">
+              <svg viewBox="0 0 120 120" width="82" height="82">
+                <rect x="30" y="36" width="60" height="62" rx="18" fill="#fbbf24" stroke="#374151" stroke-width="3"/>
+                <rect x="34" y="24" width="52" height="14" rx="6" fill="#92400e" stroke="#374151" stroke-width="3"/>
+                <path d="M36 38 Q44 54 52 42 Q60 58 68 42 Q76 52 84 38" fill="#fef08a" stroke="#d97706" stroke-width="2"/>
+                <rect x="40" y="58" width="40" height="24" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <circle cx="60" cy="70" r="6" fill="#f59e0b"/>
+              </svg>
+            </div>
+            <div class="feed-label">Мед</div>
+          </div>
+        </div>
+
+        <!-- Рядок 2: Котик — Морквинка -->
+        <div class="feed-row">
+          <div class="feed-card feed-card-animal card-cat">
+            <div class="art-circle">
+              <svg viewBox="0 0 120 120" width="84" height="84">
+                <polygon points="28,52 34,20 54,40" fill="#fdba74" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="92,52 86,20 66,40" fill="#fdba74" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="34,46 37,28 49,40" fill="#fed7aa"/>
+                <polygon points="86,46 83,28 71,40" fill="#fed7aa"/>
+                <circle cx="60" cy="68" r="32" fill="#fdba74" stroke="#374151" stroke-width="3"/>
+                <path d="M55 37 L60 46 L65 37" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="48" cy="63" r="4" fill="#1f2937"/>
+                <circle cx="72" cy="63" r="4" fill="#1f2937"/>
+                <circle cx="49" cy="61.5" r="1.3" fill="#fff"/>
+                <circle cx="73" cy="61.5" r="1.3" fill="#fff"/>
+                <polygon points="56,71 64,71 60,76" fill="#fb7185"/>
+                <path d="M52 80 Q60 86 68 80" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="22" y1="68" x2="38" y2="71" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+                <line x1="22" y1="76" x2="38" y2="76" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+                <line x1="98" y1="68" x2="82" y2="71" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+                <line x1="98" y1="76" x2="82" y2="76" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feed-label">Котик</div>
+          </div>
+          <div class="anchor-wrap left">
+            <span class="anchor-stem" style="background:#7dd3fc;"></span>
+            <span class="anchor-dot dot-cat"></span>
+          </div>
+          <div class="corridor"></div>
+          <div class="anchor-wrap right">
+            <span class="anchor-dot dot-food"></span>
+            <span class="anchor-stem" style="background:#b7d6c3;"></span>
+          </div>
+          <div class="feed-card feed-card-food">
+            <div class="art-circle">
+              <svg viewBox="0 0 120 120" width="82" height="82">
+                <path d="M55 34 C46 15, 55 12, 60 28 C65 12, 74 15, 65 34" fill="#22c55e" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M44 40 C44 33, 76 33, 76 40 L63 102 C61 107, 59 107, 57 102 Z" fill="#fb923c" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+                <line x1="50" y1="54" x2="62" y2="54" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+                <line x1="56" y1="70" x2="67" y2="70" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+                <line x1="54" y1="84" x2="63" y2="84" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feed-label">Морквинка</div>
+          </div>
+        </div>
+
+        <!-- Рядок 3: Ведмедик — Жолудь -->
+        <div class="feed-row">
+          <div class="feed-card feed-card-animal card-bear">
+            <div class="art-circle">
+              <svg viewBox="0 0 120 120" width="84" height="84">
+                <circle cx="33" cy="37" r="13" fill="#b47b56" stroke="#374151" stroke-width="3"/>
+                <circle cx="33" cy="37" r="7" fill="#e6ccb2"/>
+                <circle cx="87" cy="37" r="13" fill="#b47b56" stroke="#374151" stroke-width="3"/>
+                <circle cx="87" cy="37" r="7" fill="#e6ccb2"/>
+                <circle cx="60" cy="66" r="34" fill="#b47b56" stroke="#374151" stroke-width="3"/>
+                <ellipse cx="60" cy="76" rx="15" ry="12" fill="#e6ccb2"/>
+                <circle cx="47" cy="59" r="4" fill="#1f2937"/>
+                <circle cx="73" cy="59" r="4" fill="#1f2937"/>
+                <circle cx="48" cy="57.5" r="1.3" fill="#fff"/>
+                <circle cx="74" cy="57.5" r="1.3" fill="#fff"/>
+                <ellipse cx="60" cy="71" rx="6" ry="4.5" fill="#374151"/>
+                <path d="M53 80 Q60 85 67 80" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feed-label">Ведмедик</div>
+          </div>
+          <div class="anchor-wrap left">
+            <span class="anchor-stem" style="background:#facc15;"></span>
+            <span class="anchor-dot dot-bear"></span>
+          </div>
+          <div class="corridor"></div>
+          <div class="anchor-wrap right">
+            <span class="anchor-dot dot-food"></span>
+            <span class="anchor-stem" style="background:#b7d6c3;"></span>
+          </div>
+          <div class="feed-card feed-card-food">
+            <div class="art-circle">
+              <svg viewBox="0 0 120 120" width="82" height="82">
+                <path d="M58 18 Q64 20 62 32" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <path d="M34 46 C34 86, 46 102, 60 104 C74 102, 86 86, 86 46 Z" fill="#d97706" stroke="#374151" stroke-width="3"/>
+                <path d="M28 48 C28 28, 92 28, 92 48 Z" fill="#78350f" stroke="#374151" stroke-width="3"/>
+                <line x1="40" y1="38" x2="80" y2="38" stroke="#92400e" stroke-width="2"/>
+                <line x1="46" y1="44" x2="74" y2="44" stroke="#924151" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="feed-label">Жолудь</div>
+          </div>
+        </div>
+
+        <!-- Рядок 4: Білочка — Рибка -->
+        <div class="feed-row">
+          <div class="feed-card feed-card-animal card-squirrel">
+            <div class="art-circle">
+              <svg viewBox="0 0 120 120" width="84" height="84">
+                <path d="M80 92 C110 85, 114 38, 88 26 C72 19, 68 42, 76 58" fill="#ea580c" stroke="#374151" stroke-width="3"/>
+                <polygon points="36,42 40,22 51,38" fill="#fb923c" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="68,42 64,22 53,38" fill="#fb923c" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="52" cy="64" r="28" fill="#fb923c" stroke="#374151" stroke-width="3"/>
+                <ellipse cx="52" cy="78" rx="18" ry="14" fill="#ffedd5"/>
+                <circle cx="42" cy="59" r="3.8" fill="#1f2937"/>
+                <circle cx="62" cy="59" r="3.8" fill="#1f2937"/>
+                <circle cx="43" cy="57.8" r="1.2" fill="#fff"/>
+                <circle cx="63" cy="57.8" r="1.2" fill="#fff"/>
+                <ellipse cx="52" cy="68" rx="4.5" ry="3.5" fill="#374151"/>
+                <path d="M46 75 Q52 80 58 75" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feed-label">Білочка</div>
+          </div>
+          <div class="anchor-wrap left">
+            <span class="anchor-stem" style="background:#fda4af;"></span>
+            <span class="anchor-dot dot-squirrel"></span>
+          </div>
+          <div class="corridor"></div>
+          <div class="anchor-wrap right">
+            <span class="anchor-dot dot-food"></span>
+            <span class="anchor-stem" style="background:#b7d6c3;"></span>
+          </div>
+          <div class="feed-card feed-card-food">
+            <div class="art-circle">
+              <svg viewBox="0 0 120 120" width="82" height="82">
+                <polygon points="88,60 110,40 110,80" fill="#38bdf8" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="54" cy="60" rx="36" ry="24" fill="#60a5fa" stroke="#374151" stroke-width="3"/>
+                <path d="M45 37 Q54 22 65 37" fill="#38bdf8" stroke="#374151" stroke-width="3"/>
+                <circle cx="34" cy="54" r="4.5" fill="#fff" stroke="#374151" stroke-width="2"/>
+                <circle cx="33" cy="54" r="2" fill="#1f2937"/>
+                <path d="M24 66 Q32 71 38 66" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M52 48 Q58 60 52 72" fill="none" stroke="#bfdbfe" stroke-width="3" stroke-linecap="round"/>
+                <path d="M64 46 Q70 60 64 74" fill="none" stroke="#bfdbfe" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feed-label">Рибка</div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="match-row">
-      <div class="box" style="flex-direction:row; justify-content:space-between; padding:8px 14px; background:#f0f9ff;">
-        <div style="display:flex; align-items:center; gap:10px;"><svg viewBox="0 0 120 120" width="72" height="72">
-      <polygon points="28,52 34,20 54,40" fill="#fdba74" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
-      <polygon points="92,52 86,20 66,40" fill="#fdba74" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
-      <polygon points="34,46 37,28 49,40" fill="#fed7aa"/>
-      <polygon points="86,46 83,28 71,40" fill="#fed7aa"/>
-      <circle cx="60" cy="68" r="32" fill="#fdba74" stroke="#374151" stroke-width="3"/>
-      <path d="M55 37 L60 46 L65 37" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="48" cy="63" r="4" fill="#1f2937"/>
-      <circle cx="72" cy="63" r="4" fill="#1f2937"/>
-      <circle cx="49" cy="61.5" r="1.3" fill="#fff"/>
-      <circle cx="73" cy="61.5" r="1.3" fill="#fff"/>
-      <polygon points="56,71 64,71 60,76" fill="#fb7185"/>
-      <path d="M52 80 Q60 86 68 80" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="22" y1="68" x2="38" y2="71" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
-      <line x1="22" y1="76" x2="38" y2="76" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
-      <line x1="98" y1="68" x2="82" y2="71" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
-      <line x1="98" y1="76" x2="82" y2="76" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
-    </svg><span style="font-weight:800; font-size:12pt;">Котик</span></div>
-        <div class="dot-anchor"></div>
-      </div>
-      <div></div>
-      <div class="box" style="flex-direction:row; justify-content:space-between; padding:8px 14px;">
-        <div class="dot-anchor"></div>
-        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:800; font-size:12pt;">Морквинка</span><svg viewBox="0 0 120 120" width="72" height="72">
-      <path d="M55 34 C46 15, 55 12, 60 28 C65 12, 74 15, 65 34" fill="#22c55e" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M44 40 C44 33, 76 33, 76 40 L63 102 C61 107, 59 107, 57 102 Z" fill="#fb923c" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
-      <line x1="50" y1="54" x2="62" y2="54" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
-      <line x1="56" y1="70" x2="67" y2="70" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
-      <line x1="54" y1="84" x2="63" y2="84" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
-    </svg></div>
-      </div>
-    </div>
-    <div class="match-row">
-      <div class="box" style="flex-direction:row; justify-content:space-between; padding:8px 14px; background:#fefce8;">
-        <div style="display:flex; align-items:center; gap:10px;"><svg viewBox="0 0 120 120" width="72" height="72">
-      <circle cx="33" cy="37" r="13" fill="#b47b56" stroke="#374151" stroke-width="3"/>
-      <circle cx="33" cy="37" r="7" fill="#e6ccb2"/>
-      <circle cx="87" cy="37" r="13" fill="#b47b56" stroke="#374151" stroke-width="3"/>
-      <circle cx="87" cy="37" r="7" fill="#e6ccb2"/>
-      <circle cx="60" cy="66" r="34" fill="#b47b56" stroke="#374151" stroke-width="3"/>
-      <ellipse cx="60" cy="76" rx="15" ry="12" fill="#e6ccb2"/>
-      <circle cx="47" cy="59" r="4" fill="#1f2937"/>
-      <circle cx="73" cy="59" r="4" fill="#1f2937"/>
-      <circle cx="48" cy="57.5" r="1.3" fill="#fff"/>
-      <circle cx="74" cy="57.5" r="1.3" fill="#fff"/>
-      <ellipse cx="60" cy="71" rx="6" ry="4.5" fill="#374151"/>
-      <path d="M53 80 Q60 85 67 80" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-    </svg><span style="font-weight:800; font-size:12pt;">Ведмедик</span></div>
-        <div class="dot-anchor"></div>
-      </div>
-      <div></div>
-      <div class="box" style="flex-direction:row; justify-content:space-between; padding:8px 14px;">
-        <div class="dot-anchor"></div>
-        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:800; font-size:12pt;">Жолудь</span><svg viewBox="0 0 120 120" width="72" height="72">
-      <path d="M58 18 Q64 20 62 32" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-      <path d="M34 46 C34 86, 46 102, 60 104 C74 102, 86 86, 86 46 Z" fill="#d97706" stroke="#374151" stroke-width="3"/>
-      <path d="M28 48 C28 28, 92 28, 92 48 Z" fill="#78350f" stroke="#374151" stroke-width="3"/>
-      <line x1="40" y1="38" x2="80" y2="38" stroke="#92400e" stroke-width="2"/>
-      <line x1="46" y1="44" x2="74" y2="44" stroke="#924151" stroke-width="2"/>
-    </svg></div>
-      </div>
-    </div>
-    <div class="match-row">
-      <div class="box" style="flex-direction:row; justify-content:space-between; padding:8px 14px; background:#fff1f2;">
-        <div style="display:flex; align-items:center; gap:10px;"><svg viewBox="0 0 120 120" width="72" height="72">
-      <path d="M80 92 C110 85, 114 38, 88 26 C72 19, 68 42, 76 58" fill="#ea580c" stroke="#374151" stroke-width="3"/>
-      <polygon points="36,42 40,22 51,38" fill="#fb923c" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
-      <polygon points="68,42 64,22 53,38" fill="#fb923c" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="52" cy="64" r="28" fill="#fb923c" stroke="#374151" stroke-width="3"/>
-      <ellipse cx="52" cy="78" rx="18" ry="14" fill="#ffedd5"/>
-      <circle cx="42" cy="59" r="3.8" fill="#1f2937"/>
-      <circle cx="62" cy="59" r="3.8" fill="#1f2937"/>
-      <circle cx="43" cy="57.8" r="1.2" fill="#fff"/>
-      <circle cx="63" cy="57.8" r="1.2" fill="#fff"/>
-      <ellipse cx="52" cy="68" rx="4.5" ry="3.5" fill="#374151"/>
-      <path d="M46 75 Q52 80 58 75" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-    </svg><span style="font-weight:800; font-size:12pt;">Білочка</span></div>
-        <div class="dot-anchor"></div>
-      </div>
-      <div></div>
-      <div class="box" style="flex-direction:row; justify-content:space-between; padding:8px 14px;">
-        <div class="dot-anchor"></div>
-        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:800; font-size:12pt;">Рибка</span><svg viewBox="0 0 120 120" width="72" height="72">
-      <polygon points="88,60 110,40 110,80" fill="#38bdf8" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
-      <ellipse cx="54" cy="60" rx="36" ry="24" fill="#60a5fa" stroke="#374151" stroke-width="3"/>
-      <path d="M45 37 Q54 22 65 37" fill="#38bdf8" stroke="#374151" stroke-width="3"/>
-      <circle cx="34" cy="54" r="4.5" fill="#fff" stroke="#374151" stroke-width="2"/>
-      <circle cx="33" cy="54" r="2" fill="#1f2937"/>
-      <path d="M24 66 Q32 71 38 66" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M52 48 Q58 60 52 72" fill="none" stroke="#bfdbfe" stroke-width="3" stroke-linecap="round"/>
-      <path d="M64 46 Q70 60 64 74" fill="none" stroke="#bfdbfe" stroke-width="3" stroke-linecap="round"/>
-    </svg></div>
-      </div>
-    </div>
     </section>
 
-    <footer class="sheet-footer">
-      <div class="parent-tip">💡 <strong>Підказка для батьків:</strong> Називайте разом кожну тваринку, покажіть, як вона рухається чи говорить (зайчик — стриб-стриб, котик — няв-няв), а потім шукайте її смаколик.</div>
-      <div>Формат A4 • Добірка «Малюк»</div>
+    <footer class="feed-footer">
+      <div class="parent-tip" style="display:flex; align-items:flex-start; gap:8px;">
+        <svg viewBox="0 0 24 24" width="16" height="16" style="flex-shrink:0; margin-top:1px;" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.3A7 7 0 0 0 12 2z"/></svg>
+        <div><strong>Підказка для батьків:</strong> Називайте разом кожну тваринку, покажіть, як вона рухається чи говорить (зайчик — стриб-стриб, котик — няв-няв), а потім шукайте її смаколик.</div>
+      </div>
+      <div class="brand-tag">PlayLearn • A4</div>
     </footer>
   </main>
 </body>
