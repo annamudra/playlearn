@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Добірка ігор для друку — Малюк (1–5 років)</title>
+  <meta name="description" content="Готові розвивальні ігри формату А4 для друку: тваринки, природа, кольори, форми, логіка та лічба для дітей від 1 до 5 років." />
+  <meta property="og:title" content="Розвивальні ігри для друку — Малюк (1–5 років)" />
+  <meta property="og:description" content="12 готових аркушів А4 з ілюстраціями, які можна одразу роздрукувати або завантажити у PDF." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>" />
+  <link rel="stylesheet" href="assets/catalog.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-top">
+      <div>
+        <h1>🎨 Розвивальні ігри для друку</h1>
+        <p>Добірка готових аркушів А4 за віком (від 1 до 5 років): тваринки, природа, кольори, форми, логіка та лічба. Відкривайте та друкуйте прямо з браузера або завантажуйте PDF.</p>
+      </div>
+      <div class="stats-pill">📄 12 аркушів А4 • 4 вікові групи</div>
+    </div>
+  </header>
+
+  <nav class="filters-bar">
+    <div class="container filters-inner">
+      <div class="age-tabs" id="ageTabs">
+        <button class="tab-btn active" data-age="all">Усі (12)</button>
+        <button class="tab-btn" data-age="1-2">1–2 роки (3)</button>
+        <button class="tab-btn" data-age="2-3">2–3 роки (3)</button>
+        <button class="tab-btn" data-age="3-4">3–4 роки (3)</button>
+        <button class="tab-btn" data-age="4-5">4–5 років (3)</button>
+      </div>
+      <input class="search-input" id="searchInput" type="search" placeholder="Пошук гри або теми..." />
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <section class="games-grid" id="gamesGrid"></section>
+    <div class="empty-state" id="emptyState">
+      Нічого не знайдено за вашим запитом. Спробуйте інше слово або оберіть іншу вікову групу.
+    </div>
+
+    <aside class="tips-banner">
+      <h3>💡 Поради для зручного друку та багаторазових ігор</h3>
+      <ul style="margin: 6px 0 0; padding-left: 20px;">
+        <li>Друкуйте на цупкішому папері (160–200 г/м²) або наклейте аркуш на тонкий картон.</li>
+        <li>Ігри з вирізними картками («Нагодуй звірят», «Кольори природи», «Половинки») можна заламінувати або обклеїти широким скотчем — тоді вони прослужать довго.</li>
+        <li>Для ігор з доріжками та лабіринтами у файлі-файлику можна малювати маркером на водній основі та стирати серветкою!</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    const GAMES = [
+      {
+        age: "1-2",
+        ageLabel: "1–2 роки",
+        ageClass: "age-1-2",
+        icon: "🐰",
+        title: "Нагодуй звірят",
+        desc: "Виріжте картки з їжею та допоможіть Зайчику, Котику, Ведмедику й Білочці знайти свій смаколик.",
+        tags: ["Тваринки", "Сортування", "Вирізання"],
+        sheet: "sheets/1-2-pokormy-zviryat.html",
+        pdf: "pdf/1-2-roky/01-pokormy-zviryat.pdf"
+      },
+      {
+        age: "1-2",
+        ageLabel: "1–2 роки",
+        ageClass: "age-1-2",
+        icon: "🍄",
+        title: "Великий і малий",
+        desc: "Розкладаємо грибочки, сонечок та квіточки на дві зони за розміром — великі та маленькі.",
+        tags: ["Природа", "Розмір", "Увага"],
+        sheet: "sheets/1-2-velykyi-malyi.html",
+        pdf: "pdf/1-2-roky/02-velykyi-malyi.pdf"
+      },
+      {
+        age: "1-2",
+        ageLabel: "1–2 роки",
+        ageClass: "age-1-2",
+        icon: "🌈",
+        title: "Кольори природи",
+        desc: "Підбираємо полуничку, сонечко, листочок, краплинку та інші картки до червоної, жовтої, зеленої й синьої галявини.",
+        tags: ["Кольори", "Природа", "Сортування"],
+        sheet: "sheets/1-2-kolory-pryrody.html",
+        pdf: "pdf/1-2-roky/03-kolory-pryrody.pdf"
+      },
+      {
+        age: "2-3",
+        ageLabel: "2–3 роки",
+        ageClass: "age-2-3",
+        icon: "🦊",
+        title: "Знайди тінь тваринки",
+        desc: "З'єднуємо лінією кольорових тваринок (лисичку, їжачка, сову, слоника, жабку) з їхніми чорними силуетами.",
+        tags: ["Тваринки", "Тіні", "Зорова увага"],
+        sheet: "sheets/2-3-znaydy-tin.html",
+        pdf: "pdf/2-3-roky/04-znaydy-tin.pdf"
+      },
+      {
+        age: "2-3",
+        ageLabel: "2–3 роки",
+        ageClass: "age-2-3",
+        icon: "🔺",
+        title: "Форми навколо нас",
+        desc: "Шукаємо, на яку фігуру (коло, трикутник, квадрат, овал) схожі сонечко, ялинка, віконце та яєчко.",
+        tags: ["Форми", "Природа", "Логіка"],
+        sheet: "sheets/2-3-formy-navkolo.html",
+        pdf: "pdf/2-3-roky/05-formy-navkolo.pdf"
+      },
+      {
+        age: "2-3",
+        ageLabel: "2–3 роки",
+        ageClass: "age-2-3",
+        icon: "🦋",
+        title: "Склади половинку",
+        desc: "Прості розрізні пазли з 2 частин: метелик, божа корівка, квіточка та рибка.",
+        tags: ["Тваринки", "Пазли", "Моторика"],
+        sheet: "sheets/2-3-polovynky-tvarin.html",
+        pdf: "pdf/2-3-roky/06-polovynky-tvarin.pdf"
+      },
+      {
+        age: "3-4",
+        ageLabel: "3–4 роки",
+        ageClass: "age-3-4",
+        icon: "🐥",
+        title: "Чий малюк? Знайди маму",
+        desc: "Допомагаємо курчатку, телятку, ведмежаті, каченяті й кошеняті знайти свою маму.",
+        tags: ["Тваринки", "Відповідність", "Мовлення"],
+        sheet: "sheets/3-4-mama-i-malyuk.html",
+        pdf: "pdf/3-4-roky/07-mama-i-malyuk.pdf"
+      },
+      {
+        age: "3-4",
+        ageLabel: "3–4 роки",
+        ageClass: "age-3-4",
+        icon: "🐝",
+        title: "Лісові доріжки",
+        desc: "Графомоторна гра: проводимо лінії по хвилях, зигзагах і петельках від тваринок до їхніх домівок чи смаколиків.",
+        tags: ["Підготовка руки", "Природа", "Тваринки"],
+        sheet: "sheets/3-4-lisyovi-stezhky.html",
+        pdf: "pdf/3-4-roky/08-lisyovi-stezhky.pdf"
+      },
+      {
+        age: "3-4",
+        ageLabel: "3–4 роки",
+        ageClass: "age-3-4",
+        icon: "🔢",
+        title: "Порахуй і з'єднай (1–5)",
+        desc: "Рахуємо сонечок, яблучка, грибочки, квіточки й жолуді та з'єднуємо з відповідною цифрою від 1 до 5.",
+        tags: ["Лічба 1–5", "Природа", "Математика"],
+        sheet: "sheets/3-4-porakhuy-i-ziednay.html",
+        pdf: "pdf/3-4-roky/09-porakhuy-i-ziednay.pdf"
+      },
+      {
+        age: "4-5",
+        ageLabel: "4–5 років",
+        ageClass: "age-4-5",
+        icon: "🌸",
+        title: "Продовж логічний ряд",
+        desc: "Визначаємо закономірність у ряді з квіточок, листочків, грибів та погодних явищ і доповнюємо послідовність.",
+        tags: ["Логіка", "Закономірності", "Природа"],
+        sheet: "sheets/4-5-prodovzh-ryad.html",
+        pdf: "pdf/4-5-rokiv/10-prodovzh-ryad.pdf"
+      },
+      {
+        age: "4-5",
+        ageLabel: "4–5 років",
+        ageClass: "age-4-5",
+        icon: "🔍",
+        title: "Що зайве у рядку?",
+        desc: "Знаходимо зайвий об'єкт серед 4 картинок у кожному рядку та вчимося пояснювати свій вибір.",
+        tags: ["Логіка", "Класифікація", "Тваринки"],
+        sheet: "sheets/4-5-zaive-u-ryadku.html",
+        pdf: "pdf/4-5-rokiv/11-zaive-u-ryadku.pdf"
+      },
+      {
+        age: "4-5",
+        ageLabel: "4–5 років",
+        ageClass: "age-4-5",
+        icon: "🦔",
+        title: "Лісовий лабіринт і лічба",
+        desc: "Допомагаємо Їжачку дістатися до Яблучка крізь лабіринт та рахуємо грибочки й квіточки на галявині.",
+        tags: ["Лабіринт", "Лічба", "Увага"],
+        sheet: "sheets/4-5-labirynt-ta-lichba.html",
+        pdf: "pdf/4-5-rokiv/12-labirynt-ta-lichba.pdf"
+      }
+    ];
+
+    let activeAge = "all";
+    let searchQuery = "";
+
+    const grid = document.getElementById("gamesGrid");
+    const emptyState = document.getElementById("emptyState");
+
+    function render() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = GAMES.filter(g => {
+        const matchAge = activeAge === "all" || g.age === activeAge;
+        const matchQuery = !q ||
+          g.title.toLowerCase().includes(q) ||
+          g.desc.toLowerCase().includes(q) ||
+          g.tags.some(t => t.toLowerCase().includes(q));
+        return matchAge && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map(g => `
+        <article class="game-card">
+          <div>
+            <div class="card-top">
+              <div class="emoji-icon">${g.icon}</div>
+              <span class="badge ${g.ageClass}">${g.ageLabel}</span>
+            </div>
+            <h2 style="margin-top: 12px;">${g.title}</h2>
+            <p class="game-desc" style="margin-top: 6px;">${g.desc}</p>
+            <div class="tags" style="margin-top: 12px;">
+              ${g.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="${g.sheet}" target="_blank">🖨️ Відкрити і друк</a>
+            <a class="btn" href="${g.pdf}" download>📄 PDF (A4)</a>
+          </div>
+        </article>
+      `).join("");
+
+      emptyState.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    document.getElementById("ageTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeAge = btn.dataset.age;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
